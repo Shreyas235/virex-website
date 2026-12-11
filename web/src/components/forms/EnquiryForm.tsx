@@ -105,7 +105,7 @@ export function EnquiryForm({
       <div>
         <label className="flex items-start gap-3 text-sm leading-relaxed">
           <input type="checkbox" name="consent" defaultChecked={v.consent === "on"} className="mt-1 h-4 w-4 accent-primary" aria-invalid={!!e.consent} />
-          <span>I agree that VIREX may contact me about this enquiry. [Privacy wording to be approved]</span>
+          <span>I agree that VIREX may contact me about this enquiry. See our <a href="/privacy" className="underline">Privacy Policy</a>.</span>
         </label>
         {e.consent && <p className="mt-1 text-[13px] text-red-600" role="alert">{e.consent}</p>}
       </div>

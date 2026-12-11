@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import type { Category, Media, Product } from "./types";
+import type { Application, Article, Category, Media, Product, Resource } from "./types";
 
 // Server-side address of Strapi, and the address the visitor's browser uses for images.
 const BASE = process.env.STRAPI_URL ?? "http://localhost:1337";
@@ -105,6 +105,51 @@ export async function getProductBySlug(
   cacheTag("strapi", "products");
   const res = await get<Listing<{ documentId: string; name: string; slug: string }>>(
     `/products?filters[slug][$eq]=${encodeURIComponent(slug)}&fields[0]=name&fields[1]=slug`,
+  );
+  return res?.data?.[0] ?? null;
+}
+
+export async function getApplications(): Promise<Application[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("strapi", "applications");
+  const res = await get<Listing<Application>>("/applications?sort=displayOrder:asc&populate[image]=true");
+  return res?.data ?? [];
+}
+
+export async function getApplication(slug: string): Promise<(Application & { products?: Product[] }) | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("strapi", "applications", "products");
+  const res = await get<Listing<Application & { products?: Product[] }>>(
+    `/applications?filters[slug][$eq]=${encodeURIComponent(slug)}&populate[image]=true&populate[products][populate][images]=true&populate[products][populate][category]=true`,
+  );
+  return res?.data?.[0] ?? null;
+}
+
+export async function getResources(): Promise<Resource[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("strapi", "resources");
+  const res = await get<Listing<Resource>>("/resources?sort=title:asc&populate[file]=true&pagination[pageSize]=100");
+  return res?.data ?? [];
+}
+
+export async function getArticles(topic?: string): Promise<Article[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("strapi", "articles");
+  const f = topic ? `&filters[topic][$eq]=${encodeURIComponent(topic)}` : "";
+  const res = await get<Listing<Article>>(`/articles?sort=publishedAt:desc&populate[coverImage]=true&pagination[pageSize]=100${f}`);
+  return res?.data ?? [];
+}
+
+export async function getArticle(slug: string): Promise<Article | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("strapi", "articles");
+  const res = await get<Listing<Article>>(
+    `/articles?filters[slug][$eq]=${encodeURIComponent(slug)}&populate[coverImage]=true&populate[relatedProducts][populate][images]=true&populate[relatedProducts][populate][category]=true&populate[seo]=true`,
   );
   return res?.data?.[0] ?? null;
 }

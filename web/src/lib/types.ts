@@ -105,3 +105,20 @@ export type Product = {
   relatedProducts?: Product[] | null;
   seo?: Seo | null;
 };
+
+export type Article = {
+  id: number;
+  documentId: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  body?: BlockNode[] | null;
+  coverImage?: Media | null;
+  topic?: "popular-questions" | "comparisons" | "myths-vs-facts" | null;
+  author?: string | null;
+  technicalReviewer?: string | null;
+  relatedProducts?: Product[] | null;
+  publishedAt?: string | null;
+  updatedAt?: string | null;
+  seo?: Seo | null;
+};

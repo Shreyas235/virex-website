@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { navItems, megaMenu, quoteHref } from "@/lib/site";
@@ -10,17 +11,20 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white">
-      <Container className="flex h-[76px] items-stretch justify-between gap-6">
-        {/* Logo placeholder — replace with the real VIREX logo file */}
+      <div className="flex h-[104px] w-full items-stretch justify-between gap-6 px-6 md:px-10 xl:px-14">
         <Link href="/" className="flex items-center" aria-label="VIREX home">
-          <span className="text-2xl font-extrabold tracking-tight text-primary">
-            VIREX
-            <span className="block h-[3px] w-full bg-accent" />
-          </span>
+          <Image
+            src="/logo/virex-badge.png"
+            alt="VIREX Powering Every Connection"
+            width={1000}
+            height={1000}
+            priority
+            className="h-[88px] w-[88px]"
+          />
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Main" className="hidden items-stretch gap-7 lg:flex">
+        <nav aria-label="Main" className="hidden items-stretch gap-8 text-[15px] xl:gap-12 lg:flex">
           {navItems.map((item) => (
             <div key={item.href} className="group flex items-stretch">
               <Link
@@ -102,7 +106,7 @@ export function Header() {
             </svg>
           </button>
         </div>
-      </Container>
+      </div>
 
       {/* Mobile menu */}
       {open && (

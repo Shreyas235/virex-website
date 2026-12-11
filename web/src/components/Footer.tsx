@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 import { Container } from "./Container";
@@ -20,7 +21,7 @@ export function Footer() {
     <footer className="bg-primary text-[#C9D4EC]">
       <Container className="grid gap-10 pb-8 pt-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <p className="text-2xl font-extrabold text-white">VIREX</p>
+          <Image src="/logo/virex-badge.png" alt="VIREX Powering Every Connection" width={120} height={120} className="h-[120px] w-[120px]" />
           <p className="mt-3 text-sm leading-7">
             {siteConfig.tagline}.
             <br />

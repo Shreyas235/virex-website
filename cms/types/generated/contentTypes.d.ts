@@ -655,6 +655,10 @@ export interface ApiLeadLead extends Struct.CollectionTypeSchema {
       ['general', 'product', 'project-bulk', 'dealer-distributor']
     > &
       Schema.Attribute.Required;
+    leadStatus: Schema.Attribute.Enumeration<
+      ['new', 'contacted', 'qualified', 'won', 'lost']
+    > &
+      Schema.Attribute.DefaultTo<'new'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::lead.lead'> &
       Schema.Attribute.Private;
@@ -670,10 +674,6 @@ export interface ApiLeadLead extends Struct.CollectionTypeSchema {
     sizeSpecification: Schema.Attribute.String;
     sourcePage: Schema.Attribute.String;
     state: Schema.Attribute.String;
-    status: Schema.Attribute.Enumeration<
-      ['new', 'contacted', 'qualified', 'won', 'lost']
-    > &
-      Schema.Attribute.DefaultTo<'new'>;
     timeline: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

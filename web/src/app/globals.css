@@ -11,6 +11,8 @@
   --color-ink: #263244;          /* charcoal text */
   --color-muted: #5B6677;        /* secondary text */
   --color-line: #E3E7EE;         /* borders */
+
+  --font-sans: var(--font-manrope), Inter, system-ui, sans-serif;
 }
 
 body {

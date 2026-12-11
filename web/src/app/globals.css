@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* VIREX brand colours — change a value here and the whole site updates.
+   Use the names in components: bg-primary, text-ink, border-accent, etc. */
+@theme {
+  --color-primary: #092B70;      /* deep navy */
+  --color-secondary: #174FA8;    /* royal blue */
+  --color-accent: #D9A600;       /* metallic gold */
+  --color-accent-soft: #F2C94C;  /* warm gold */
+  --color-surface: #F7F8FA;      /* light grey background */
+  --color-ink: #263244;          /* charcoal text */
+  --color-muted: #5B6677;        /* secondary text */
+  --color-line: #E3E7EE;         /* borders */
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}

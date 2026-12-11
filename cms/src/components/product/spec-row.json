@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_product_spec_rows",
+  "info": {
+    "displayName": "Spec row",
+    "icon": "table"
+  },
+  "options": {},
+  "attributes": {
+    "sizeMm2": {
+      "type": "string"
+    },
+    "cores": {
+      "type": "string"
+    },
+    "ratedVoltage": {
+      "type": "string"
+    },
+    "temperatureRange": {
+      "type": "string"
+    },
+    "overallDiameter": {
+      "type": "string"
+    },
+    "length": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

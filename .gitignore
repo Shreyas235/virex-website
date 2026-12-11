@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.env
+.env.local
+cms/.tmp/
+cms/dist/
+cms/build/
+cms/public/uploads/*
+!cms/public/uploads/.gitkeep
+.DS_Store
+*.log

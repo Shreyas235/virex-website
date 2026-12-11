@@ -1,0 +1,114 @@
+{
+  "kind": "collectionType",
+  "collectionName": "leads",
+  "info": {
+    "singularName": "lead",
+    "pluralName": "leads",
+    "displayName": "Lead",
+    "description": "Enquiries from website forms; later pushed to the CRM"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "enquiryType": {
+      "type": "enumeration",
+      "enum": [
+        "general",
+        "product",
+        "project-bulk",
+        "dealer-distributor"
+      ],
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "company": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product"
+    },
+    "productName": {
+      "type": "string"
+    },
+    "application": {
+      "type": "string"
+    },
+    "sizeSpecification": {
+      "type": "string"
+    },
+    "quantityRange": {
+      "type": "string"
+    },
+    "timeline": {
+      "type": "string"
+    },
+    "businessType": {
+      "type": "string"
+    },
+    "yearsInBusiness": {
+      "type": "string"
+    },
+    "areasServed": {
+      "type": "string"
+    },
+    "message": {
+      "type": "text"
+    },
+    "consent": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
+    "sourcePage": {
+      "type": "string"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "new",
+        "contacted",
+        "qualified",
+        "won",
+        "lost"
+      ],
+      "default": "new"
+    },
+    "assignedTo": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "crmSyncStatus": {
+      "type": "enumeration",
+      "enum": [
+        "pending",
+        "sent",
+        "failed"
+      ],
+      "default": "pending"
+    }
+  }
+}

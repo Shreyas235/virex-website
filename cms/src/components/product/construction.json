@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_product_constructions",
+  "info": {
+    "displayName": "Construction",
+    "icon": "layer-group"
+  },
+  "options": {},
+  "attributes": {
+    "conductorMaterial": {
+      "type": "string"
+    },
+    "conductorClassStranding": {
+      "type": "string"
+    },
+    "coreCount": {
+      "type": "string"
+    },
+    "insulation": {
+      "type": "string"
+    },
+    "sheath": {
+      "type": "string"
+    },
+    "armourShielding": {
+      "type": "string"
+    }
+  }
+}

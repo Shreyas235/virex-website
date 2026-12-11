@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "resources",
+  "info": {
+    "singularName": "resource",
+    "pluralName": "resources",
+    "displayName": "Resource",
+    "description": "Downloads library: catalogues, datasheets, certificates"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "documentType": {
+      "type": "enumeration",
+      "enum": [
+        "catalogue",
+        "datasheet",
+        "brochure",
+        "certificate",
+        "test-report",
+        "installation-guide",
+        "other"
+      ],
+      "required": true
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ],
+      "required": true
+    },
+    "version": {
+      "type": "string"
+    },
+    "issueDate": {
+      "type": "date"
+    },
+    "leadGated": {
+      "type": "boolean",
+      "default": false
+    },
+    "products": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::product.product",
+      "mappedBy": "resources"
+    }
+  }
+}

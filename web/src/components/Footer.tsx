@@ -18,7 +18,8 @@ const quickLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-[#C9D4EC]">
+    <footer className="relative bg-primary text-[#C9D4EC]">
+      <div aria-hidden className="gold-rule absolute inset-x-0 top-0 h-[4px] rounded-none" />
       <Container className="grid gap-10 pb-8 pt-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Image src="/logo/virex-badge.png" alt="VIREX Powering Every Connection" width={120} height={120} className="h-[120px] w-[120px]" />
@@ -29,7 +30,7 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <p className="mb-3 font-extrabold text-white">Products</p>
+          <p className="mb-3 font-extrabold tracking-wide text-accent-soft">Products</p>
           <ul className="space-y-2 text-sm">
             {productLinks.map(([label, href]) => (
               <li key={href}><Link href={href} className="hover:text-white">{label}</Link></li>
@@ -37,7 +38,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="mb-3 font-extrabold text-white">Quick links</p>
+          <p className="mb-3 font-extrabold tracking-wide text-accent-soft">Quick links</p>
           <ul className="space-y-2 text-sm">
             {quickLinks.map(([label, href]) => (
               <li key={href}><Link href={href} className="hover:text-white">{label}</Link></li>
@@ -45,7 +46,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="mb-3 font-extrabold text-white">Contact</p>
+          <p className="mb-3 font-extrabold tracking-wide text-accent-soft">Contact</p>
           <ul className="space-y-2 text-sm">
             <li>{siteConfig.phone}</li>
             <li>{siteConfig.email}</li>

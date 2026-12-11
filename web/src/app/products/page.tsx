@@ -54,7 +54,7 @@ async function Listing() {
                   <Link
                     key={c.documentId}
                     href={`/products/${c.slug}`}
-                    className="group overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-md"
+                    className="group gold-card overflow-hidden rounded-md border border-line bg-white"
                   >
                     <div className="relative aspect-video bg-surface">
                       {src ? (

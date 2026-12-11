@@ -19,3 +19,38 @@ body {
   background: #ffffff;
   color: var(--color-ink);
 }
+
+/* ---- Gold essence: metallic gold utilities (colours come from the logo) ---- */
+:root {
+  --gold-gradient: linear-gradient(115deg, #B07F06 0%, #E0A90F 22%, #FBE28A 48%, #E0A90F 72%, #A87A05 100%);
+}
+.bg-gold { background-image: var(--gold-gradient); }
+.text-gold {
+  background-image: var(--gold-gradient);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+.gold-rule { height: 4px; border-radius: 2px; background-image: var(--gold-gradient); }
+.gold-glow {
+  background:
+    radial-gradient(60% 60% at 80% 20%, rgba(224,169,15,.28), transparent 70%),
+    radial-gradient(45% 45% at 10% 90%, rgba(251,226,138,.10), transparent 70%);
+}
+.gold-ring {
+  background: conic-gradient(from 0deg, #A87A05, #FBE28A, #E0A90F, #FFF1B8, #B07F06, #E0A90F, #A87A05);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  filter: drop-shadow(0 0 18px rgba(224,169,15,.55));
+}
+.btn-gold {
+  background-image: var(--gold-gradient); background-size: 200% 100%; background-position: 0 0;
+  transition: background-position .5s ease, box-shadow .3s ease;
+}
+.btn-gold:hover { background-position: 100% 0; box-shadow: 0 6px 22px rgba(224,169,15,.45); }
+.chip-gold { background-size: 200% 100%; background-position: 0 0; transition: background-position .5s ease, box-shadow .3s ease, color .2s ease, border-color .2s ease; }
+.chip-gold:hover { background-image: var(--gold-gradient); background-position: 100% 0; border-color: transparent; box-shadow: 0 6px 22px rgba(224,169,15,.45); }
+.gold-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.gold-card:hover { transform: translateY(-3px); border-color: #E0A90F; box-shadow: 0 10px 28px rgba(9,43,112,.12), 0 0 0 1px rgba(224,169,15,.5); }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+.gold-ring-spin { animation: ring-spin 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .gold-ring-spin { animation: none; } .btn-gold, .gold-card, .chip-gold { transition: none; } }

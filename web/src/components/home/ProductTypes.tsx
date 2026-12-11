@@ -27,7 +27,7 @@ export function ProductTypes() {
         </p>
         <div className="mb-7 grid gap-6 md:grid-cols-2">
           {blocks.map((b) => (
-            <div key={b.title} className="overflow-hidden rounded-md border border-line bg-white">
+            <div key={b.title} className="gold-card overflow-hidden rounded-md border border-line bg-white">
               <ImagePlaceholder label={`Photo: ${b.title.toLowerCase()} coils`} className="aspect-video w-full" />
               <div className="p-7">
                 <h3 className="mb-2.5 text-3xl font-extrabold text-primary">{b.title}</h3>

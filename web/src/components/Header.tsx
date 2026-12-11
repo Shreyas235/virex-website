@@ -10,7 +10,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white">
+    <header className="sticky top-0 z-50 border-b-[3px] border-transparent bg-white shadow-sm [border-image:linear-gradient(90deg,#A87A05,#FBE28A,#E0A90F,#FBE28A,#A87A05)_1]">
       <div className="flex h-[104px] w-full items-stretch justify-between gap-6 px-6 md:px-10 xl:px-14">
         <Link href="/" className="flex items-center" aria-label="VIREX home">
           <Image
@@ -89,7 +89,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href={quoteHref}
-            className="hidden rounded bg-accent px-5 py-3 text-sm font-extrabold tracking-wide text-primary transition-colors hover:bg-accent-soft sm:inline-block"
+            className="btn-gold hidden rounded border-2 border-transparent px-6 py-3 text-sm font-extrabold tracking-wide text-primary sm:inline-block"
           >
             GET A QUOTE
           </Link>
@@ -128,7 +128,7 @@ export function Header() {
             <Link
               href={quoteHref}
               onClick={() => setOpen(false)}
-              className="mt-4 block rounded bg-accent px-5 py-3.5 text-center text-sm font-extrabold text-primary"
+              className="btn-gold mt-4 block rounded border-2 border-transparent px-5 py-3.5 text-center text-sm font-extrabold tracking-wide text-primary"
             >
               GET A QUOTE
             </Link>

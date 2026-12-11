@@ -58,7 +58,7 @@ async function List({ searchParams }: { searchParams: SearchParams }) {
           {articles.map((a) => {
             const src = mediaUrl(a.coverImage);
             return (
-              <Link key={a.documentId} href={`/knowledge-centre/${a.slug}`} className="group overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-md">
+              <Link key={a.documentId} href={`/knowledge-centre/${a.slug}`} className="group gold-card overflow-hidden rounded-md border border-line bg-white">
                 <div className="relative aspect-video bg-surface">
                   {src ? <Image src={src} alt={a.coverImage?.alternativeText ?? a.title} fill sizes="33vw" className="object-cover" unoptimized /> : <ImagePlaceholder label="Article image" className="absolute inset-0" />}
                 </div>

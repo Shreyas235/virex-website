@@ -58,7 +58,7 @@ export function KnowledgeTabs() {
             <Link
               key={q}
               href="/knowledge-centre"
-              className="block rounded-md border border-line bg-white p-6 transition-shadow hover:shadow-md"
+              className="gold-card block rounded-md border border-line bg-white p-6"
             >
               <p className="mb-3 text-[19px] font-extrabold leading-snug text-primary">{q}</p>
               <p className="mb-4 text-sm leading-relaxed text-muted">[Short answer, technically reviewed]</p>

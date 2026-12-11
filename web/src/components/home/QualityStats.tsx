@@ -44,8 +44,8 @@ export function QualityStats() {
         <Container>
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((s) => (
-              <div key={s} className="border-t-[3px] border-accent pt-4">
-                <p className="text-4xl font-extrabold text-primary">[00]</p>
+              <div key={s} className="border-t-4 border-accent pt-4 [border-image:linear-gradient(90deg,#A87A05,#FBE28A,#E0A90F)_1]">
+                <p className="text-4xl font-extrabold text-gold">[00]</p>
                 <p className="mt-1.5 text-sm text-muted">{s}</p>
               </div>
             ))}

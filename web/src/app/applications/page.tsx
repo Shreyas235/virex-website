@@ -37,7 +37,7 @@ async function List() {
       {apps.map((a) => {
         const src = mediaUrl(a.image);
         return (
-          <Link key={a.documentId} href={`/applications/${a.slug}`} className="group overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-md">
+          <Link key={a.documentId} href={`/applications/${a.slug}`} className="group gold-card overflow-hidden rounded-md border border-line bg-white">
             <div className="relative aspect-video bg-surface">
               {src ? <Image src={src} alt={a.image?.alternativeText ?? a.name} fill sizes="33vw" className="object-cover" unoptimized /> : <ImagePlaceholder label="Application photo" className="absolute inset-0" />}
             </div>

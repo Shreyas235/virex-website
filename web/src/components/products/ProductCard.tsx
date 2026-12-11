@@ -11,7 +11,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={href}
-      className="group block overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-md"
+      className="group gold-card block overflow-hidden rounded-md border border-line bg-white"
     >
       <div className="relative aspect-[4/3] bg-surface">
         {src ? (
